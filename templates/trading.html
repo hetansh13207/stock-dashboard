@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-4 text-center">Paper Trading Simulator</h3>
+            {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+            {% endif %}
+            <form action="/buy" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Symbol</label>
+                    <input type="text" class="form-control" name="symbol" placeholder="AAPL" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control" name="date" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Shares</label>
+                    <input type="number" class="form-control" name="shares" required>
+                </div>
+                <div class="d-grid">
+                    <button class="btn btn-primary">Buy Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

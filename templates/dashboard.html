@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{symbol}} Stock Dashboard</h2>
+
+<div class="dashboard-layout">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <h3>Stock Metrics</h3>
+
+        <p>
+        <b>Price Change:</b>
+        <span style="color:{% if change > 0 %}green{% else %}red{% endif %}">
+            {{ "%.2f"|format(change) }} ({{ "%.2f"|format(percent_change) }}%)
+        </span>
+        </p>
+
+        <p><b>Current Price:</b> {{profile.currency}} {{ "%.2f"|format(quote.c) }}</p>
+        <p><b>High:</b> {{profile.currency}} {{ "%.2f"|format(quote.h) }}</p>
+        <p><b>Low:</b> {{profile.currency}} {{ "%.2f"|format(quote.l) }}</p>
+        <p><b>Open:</b> {{profile.currency}} {{ "%.2f"|format(quote.o) }}</p>
+        <p><b>Previous Close:</b> {{profile.currency}} {{ "%.2f"|format(quote.pc) }}</p>
+
+        <hr>
+
+        <h3>Company Information</h3>
+
+        {% if profile %}
+            <p><b>Name:</b>
+        {% if profile.name %}
+            {{profile.name}}
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Sector:</b>
+        {% if profile.sector %}
+            {{profile.sector}}
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Industry:</b>
+        {% if profile.industry %}
+            {{profile.industry}}
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Country:</b>
+        {% if profile.country %}
+            {{profile.country}}
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Employees:</b>
+        {% if profile.employees %}
+            {{profile.employees}}
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Market Cap:</b>
+        {% if profile.marketCap %}
+            {{profile.currency}} {{profile.marketCap}} ({{profile.marketCapFormatted}})
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        <p><b>Website:</b>
+        {% if profile.website %}
+            <a href="{{profile.website}}" target="_blank">{{profile.website}}</a>
+        {% else %}
+            Data not available
+        {% endif %}
+        </p>
+
+        {% else %}
+
+        <p>Company data not available.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- CENTER PANEL -->
+    <div class="center-panel">
+        <div id="priceChart"
+            data-open="{{quote.o}}"
+            data-current="{{quote.c}}"
+            data-high="{{quote.h}}"
+            data-low="{{quote.l}}"
+            data-previous="{{quote.pc}}">
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

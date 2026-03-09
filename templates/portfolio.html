@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your Portfolio</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Symbol</th>
+        <th>Shares</th>
+        <th>Buy Date</th>
+        <th>Buy Price</th>
+        <th>Current Price</th>
+        <th>Profit / Loss</th>
+        <th>Action</th>
+    </tr>
+
+    {% for stock in portfolio %}
+
+    <tr>
+        <td>{{stock.symbol}}</td>
+        <td>{{stock.shares}}</td>
+        <td>{{stock.buy_date}}</td>
+        <td>
+            {{stock.currency}} {{ "%.2f"|format(stock.buy_price) }}
+            {% if stock.currency == "USD" %}
+            <br>/ ₹{{ "%.2f"|format(stock.buy_price * usd_inr_rate) }}
+            {% endif %}
+        </td>
+        <td>
+            {% if stock.current_price %}
+            {{stock.currency}} {{ "%.2f"|format(stock.current_price) }}
+                {% if stock.currency == "USD" %}
+                <br>/ ₹{{ "%.2f"|format(stock.current_price * usd_inr_rate) }}
+                {% endif %}
+            {% else %}
+            Data not available
+            {% endif %}
+        </td>
+        <td>
+            {% if stock.profit is not none %}
+            <span style="color:{% if stock.profit > 0 %}green{% else %}red{% endif %}">
+                {{stock.currency}} {{ "%.2f"|format(stock.profit) }}
+            </span>
+            {% if stock.currency == "USD" %}
+            <br>/ ₹{{ "%.2f"|format(stock.profit * usd_inr_rate) }}
+            {% endif %}
+            {% else %}
+            Data not available
+            {% endif %} 
+        </td>
+        <td>
+            <a href="/delete/{{stock.id}}">Delete</a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<h3>
+    Total Profit/Loss:
+    <span style="color:{% if total_profit_inr > 0 %}green{% else %}red{% endif %}">
+        ₹{{ "%.2f"|format(total_profit_inr) }}
+    </span>    
+</h3>
+
+{% endblock %}
