@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Stock Market Dashboard</h1>
+
+{% if error %}
+    <p style="color:red;">{{error}}</p>
+{% endif %}
+
+<form action="/analyze" method="POST" class="search-form">
+    <input type="text" name="symbol" placeholder="Example: AAPL" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% endblock %}
+
